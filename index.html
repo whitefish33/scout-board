@@ -209,7 +209,7 @@
   // ---- health
   views.health = () => { const hh = S.health; return h('div', { class: 'kpi' }, h('div', null, h('small', null, 'recorder last tick'), h('b', null, hh.lastTick ? new Date(hh.lastTick).toUTCString().slice(17, 25) + 'Z' : '—')), h('div', null, h('small', null, 'pools in registry'), h('b', null, hh.pools ?? '—')), h('div', null, h('small', null, 'watching'), h('b', null, hh.watching ?? '—')), h('div', null, h('small', null, 'culled'), h('b', null, hh.culled ?? '—')), h('div', null, h('small', null, 'last tick'), h('b', null, hh.tickMs ? Math.round(hh.tickMs / 1000) + 's · ' + (hh.http429 ?? '?') + '×429' : '—')), h('div', null, h('small', null, 'band capture'), h('b', null, hh.captureAt ? `${hh.captureRows} rows · ${new Date(hh.captureAt).toUTCString().slice(17, 22)}Z` : '—'))); };
 
-  const TABS = [['bands', 'bands'], ['picks', 'picks · lifecycle'], ['narratives', 'narratives'], ['shadow', 'shadow book'], ['loopback', 'loopback'], ['study', 'study'], ['health', 'health']];
+  const TABS = [['bands', 'bands'], ['picks', 'picks · lifecycle'], ['narratives', 'narratives'], ['loopback', 'loopback'], ['health', 'health']];
   let tab = location.hash.slice(1) || localStorage.getItem('hs.tab') || 'bands'; if (!views[tab]) tab = 'bands';
   const nav = $('#nav'), main = $('#main');
   function render() { nav.innerHTML = ''; for (const [k, label] of TABS) nav.append(h('button', { class: k === tab ? 'on' : '', onclick: () => { tab = k; localStorage.setItem('hs.tab', k); location.hash = k; render(); } }, label)); main.innerHTML = ''; const v = views[tab](); main.append(...(Array.isArray(v) ? v : [v]).filter(Boolean)); }
